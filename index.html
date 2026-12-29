@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5e2850">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Family Kitty">
+<title>Family Kitty</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fdfcfb;color:#26302f;font:14px/1.5 -apple-system,system-ui,sans-serif;text-align:center}
+img{width:84px;height:84px;border-radius:19px}
+h1{font-size:18px;margin:14px 0 18px}
+a{background:#6b2d5c;color:#fff;text-decoration:none;font-weight:600;padding:11px 34px;border-radius:12px}
+p{max-width:270px;margin:20px 24px 0;font-size:13px;color:#667}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>Family Kitty</h1>
+<a id="open" hidden>Open</a>
+<p id="tip" hidden>To keep it on your phone: tap Share, then Add to Home Screen.</p>
+<p id="bad" hidden>This link is not complete. Ask Daisy for the current link.</p>
+<script>
+// The private part of the link comes after "#", so it is never sent to this website and is not stored here.
+const APP = 'https://script.google.com/macros/s/AKfycbwaPR_5mRa3jxsea7jocotOtmVQtSCoNSvxog80Pu24RNIsqRCXgwfTwAcvG0kvYvgwrg/exec';
+const show = id => { document.getElementById(id).hidden = false; };
+function start() {
+  const key = location.hash.slice(1);
+  ['open', 'tip', 'bad'].forEach(id => { document.getElementById(id).hidden = true; });
+  if (!/^[0-9a-f]{64}$/.test(key)) return show('bad');
+  const link = APP + '?k=' + key;
+  document.getElementById('open').href = link;
+  show('open');
+  // Opened from the Home Screen icon: go straight to the app.
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace(link);
+  else show('tip');
+}
+addEventListener('hashchange', start);
+start();
+</script>
+</body>
+</html>
