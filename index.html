@@ -39,7 +39,10 @@ function start() {
   show('open');
   // Opened from the Home Screen icon: go straight to the app.
   if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace(link);
-  else show('tip');
+  else {
+    if (/android/i.test(navigator.userAgent)) document.getElementById("tip").textContent = "To keep it on your phone: tap the three dots \u22ee at the top, then Add to Home screen.";
+    show("tip");
+  }
 }
 addEventListener('hashchange', start);
 start();
